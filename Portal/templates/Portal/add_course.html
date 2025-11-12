@@ -1,0 +1,63 @@
+{% extends "Portal/base.html" %}
+{% block title %}Add Course{% endblock title %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card shadow-lg border-0 rounded-4" style="max-width: 600px; width: 100%;">
+    <div class="card-body p-4">
+      <h3 class="text-center mb-4 text-purple fw-bold">Add New Course</h3>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          {{ form.as_p }}
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+          <button type="submit" class="btn btn-purple px-4">
+            <i class="bi bi-plus-circle"></i> Add Course
+          </button>
+          <a href="{% url 'courses' %}" class="btn btn-outline-purple px-4">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styling -->
+<style>
+  .text-purple {
+    color: #6f42c1;
+  }
+
+  .btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    transition: 0.3s;
+  }
+  .btn-purple:hover {
+    background-color: #5936a2;
+  }
+
+  .btn-outline-purple {
+    border: 2px solid #6f42c1;
+    color: #6f42c1;
+    transition: 0.3s;
+  }
+  .btn-outline-purple:hover {
+    background-color: #6f42c1;
+    color: white;
+  }
+
+  .card {
+    background-color: #f8f9fa;
+  }
+
+  form p {
+    margin-bottom: 1rem;
+  }
+</style>
+{% endblock content %}

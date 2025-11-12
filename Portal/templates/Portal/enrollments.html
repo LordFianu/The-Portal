@@ -1,0 +1,23 @@
+{% extends "Portal/base.html" %}
+{% block title %}Enrollments{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 rounded-4 p-4" style="background-color: #f9fafb;">
+    <h2 class="text-center mb-4" style="color: #333;">All Enrollments</h2>
+
+    {% if enrollments %}
+      {% for enrollment in enrollments %}
+        <li>
+          <div>
+          {{ enrollments }}
+          </div>
+                  <a href="{% url 'student_details' enrollment.student.id %}" class="btn btn-sm btn-outline-dark rounded-pill">View Student</a>
+                  <a href="{% url 'course_details' enrollment.course.id %}" class="btn btn-sm btn-outline-secondary rounded-pill">View Course</a>
+        </li>
+      {% endfor %}
+
+    {% else %}
+      <p class="text-center text-muted">No enrollments found yet.</p>
+    {% endif %}
+{% endblock content %}

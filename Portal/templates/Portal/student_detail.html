@@ -1,0 +1,32 @@
+{% extends "Portal/base.html" %}
+{% block title %}Student Details{% endblock title %}
+
+{% block content %}
+  <h1>Student Details</h1>
+
+  <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 500px;">
+    <p><strong>First Name:</strong> {{ student.First_name }}</p>
+    <p><strong>Last Name:</strong> {{ student.Last_name }}</p>
+    <p><strong>Email:</strong> {{ student.Email }}</p>
+    <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <a href="{% url 'edit_student' student.id %}" 
+       style="background-color: #007bff; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none; margin-right: 10px;">
+       ✏️ Edit
+    </a>
+
+    <a href="{% url 'delete_student' student.id %}" 
+       style="background-color: #dc3545; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;"
+       onclick="return confirm('Are you sure you want to delete this student?');">
+       🗑️ Delete
+    </a>
+  </div>
+
+  <div style="margin-top: 30px;">
+    <a href="{% url 'students' %}" style="text-decoration: none; color: #6c757d;">← Back to List</a>
+  </div>
+{% endblock content %}
+ 
+

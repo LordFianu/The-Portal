@@ -1,0 +1,31 @@
+{% extends "Portal/base.html" %}
+{% block title %}Confirm Delete{% endblock title %}
+
+{% block content %}
+  <h1>Confirm Delete</h1>
+
+  <p>Are you sure you want to delete <strong>{{ student.First_name }} {{ student.Last_name }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit"
+            style="background-color: #dc3545;
+                   color: white;
+                   padding: 10px 15px;
+                   border: none;
+                   border-radius: 5px;
+                   cursor: pointer;">
+      🗑️ Yes, Delete
+    </button>
+
+    <a href="{% url 'student_details' student.id %}"
+       style="margin-left: 10px;
+              background-color: #6c757d;
+              color: white;
+              padding: 10px 15px;
+              border-radius: 5px;
+              text-decoration: none;">
+      Cancel
+    </a>
+  </form>
+{% endblock content %}

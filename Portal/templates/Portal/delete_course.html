@@ -1,0 +1,31 @@
+{% extends "Portal/base.html" %}
+{% block title %}Delete Course{% endblock title %}
+
+{% block content %}
+  <h1>Delete Course</h1>
+
+  <p>Are you sure you want to delete <strong>{{ Course.name }} {{ Course.code }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit"
+            style="background-color: #dc3545;
+                   color: white;
+                   padding: 10px 15px;
+                   border: none;
+                   border-radius: 5px;
+                   cursor: pointer;">
+      🗑️ Yes, Delete
+    </button>
+
+    <a href="{% url 'course_details' course.id %}"
+       style="margin-left: 10px;
+              background-color: #6c757d;
+              color: white;
+              padding: 10px 15px;
+              border-radius: 5px;
+              text-decoration: none;">
+      Cancel
+    </a>
+  </form>
+{% endblock content %}

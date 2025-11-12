@@ -1,0 +1,92 @@
+{% extends "Portal/base.html" %}
+{% block title %}Course List{% endblock title %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark mb-0">Course List</h2>
+    <a href="{% url 'add_course' %}" class="btn btn-purple px-4">
+      <i class="bi bi-journal-plus me-2"></i> Add Course
+    </a>
+  </div>
+
+  <!-- Search Bar (Optional) -->
+  <div class="input-group mb-4 shadow-sm" style="max-width: 400px;">
+    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control" placeholder="Search courses..." disabled>
+  </div>
+
+  <!-- Courses List (Vertical Layout) -->
+  {% if courses %}
+    <ul class="list-group shadow-sm rounded-4">
+      {% for course in courses %}
+        <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4 course-item">
+          <div>
+            <h5 class="mb-1 fw-bold">
+              <a href="{% url 'course_details' course.id %}" class="text-decoration-none text-dark">
+                {{ course.Course_name }} - {{ course.Course_code }}
+              </a>
+            </h5>
+           
+          </div>
+          <div>
+            <a href="{% url 'course_details' course.id %}" class="btn btn-outline-purple btn-sm me-2">
+              <i class="bi bi-eye-fill"></i> View
+            </a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">No courses found.</p>
+      <a href="{% url 'add_course' %}" class="btn btn-purple px-4 mt-3">
+        + Add First Course
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Custom Styling -->
+<style>
+  .text-purple {
+    color: #6f42c1;
+  }
+
+  .btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    transition: 0.3s;
+  }
+  .btn-purple:hover {
+    background-color: #5936a2;
+  }
+
+  .btn-outline-purple {
+    border: 2px solid #6f42c1;
+    color: #6f42c1;
+    transition: 0.3s;
+  }
+  .btn-outline-purple:hover {
+    background-color: #6f42c1;
+    color: white;
+  }
+
+  .list-group-item {
+    border: none;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+  }
+
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .course-item:hover {
+    background-color: #f9f6ff;
+    transform: scale(1.01);
+  }
+</style>
+{% endblock content %}

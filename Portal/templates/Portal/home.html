@@ -1,0 +1,49 @@
+{% extends "Portal/base.html" %}
+{% block title %}Dashboard{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+  <!-- Welcome Section -->
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-dark mb-2">Welcome to the Student Portal Dashboard</h2>
+    <p class="text-muted">A quick overview of your portal statistics.</p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm text-center p-4 stat-card" style="background: #f5f0ff;">
+        <div class="card-body">
+          <div class="fs-1 mb-3 text-purple"><i class="bi bi-people-fill"></i></div>
+          <h4 class="fw-bold">{{ student_count }}</h4>
+          <p class="text-muted mb-0">Total Students</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm text-center p-4 stat-card" style="background: #ede8ff;">
+        <div class="card-body">
+          <div class="fs-1 mb-3 text-purple"><i class="bi bi-book-fill"></i></div>
+          <h4 class="fw-bold">{{ course_count }}</h4>
+          <p class="text-muted mb-0">Total Courses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Extra Styling -->
+<style>
+  .text-purple {
+    color: #6f42c1;
+  }
+  .stat-card {
+    transition: 0.3s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(111, 66, 193, 0.2);
+  }
+</style>
+{% endblock content %}
