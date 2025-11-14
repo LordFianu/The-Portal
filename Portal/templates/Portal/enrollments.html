@@ -3,21 +3,80 @@
 
 {% block content %}
 <div class="container mt-5">
-  <div class="card shadow-sm border-0 rounded-4 p-4" style="background-color: #f9fafb;">
-    <h2 class="text-center mb-4" style="color: #333;">All Enrollments</h2>
+
+  <!-- Header + Add Enrollment Button -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold text-dark mb-0">Enrolled Students</h2>
+    <a href="{% url 'add_enrollment' %}" class="btn btn-purple px-4">
+      <i class="bi bi-plus-circle me-2"></i> Add Enrollment
+    </a>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="input-group mb-4 shadow-sm" style="max-width: 350px;">
+    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control" placeholder="Search enrollments..." disabled>
+  </div>
+
+  <!-- Card Container -->
+  <div class="card shadow-sm border-0 rounded-4 p-4">
 
     {% if enrollments %}
-      {% for enrollment in enrollments %}
-        <li>
-          <div>
-          {{ enrollments }}
-          </div>
-                  <a href="{% url 'student_details' enrollment.student.id %}" class="btn btn-sm btn-outline-dark rounded-pill">View Student</a>
-                  <a href="{% url 'course_details' enrollment.course.id %}" class="btn btn-sm btn-outline-secondary rounded-pill">View Course</a>
-        </li>
-      {% endfor %}
+      <ul class="list-group list-group-flush">
+        {% for enrollment in enrollments %}
+          <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4 enrollment-item">
+            <div>
+              <h5 class="mb-0 fw-bold text-dark">
+                {{ enrollment.student.First_name }} {{ enrollment.student.Last_name }}
+              </h5>
+            </div>
 
+            <a href="{% url 'enrollment_detail' enrollment.id %}"
+               class="btn btn-outline-purple btn-sm px-3 rounded-pill">
+              <i class="bi bi-info-circle me-1"></i> Info
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
     {% else %}
-      <p class="text-center text-muted">No enrollments found yet.</p>
+      <p class="text-center text-muted">No students are enrolled.</p>
     {% endif %}
+
+  </div>
+</div>
+
+<style>
+  .btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    transition: 0.3s;
+  }
+  .btn-purple:hover {
+    background-color: #5936a2;
+  }
+
+  .btn-outline-purple {
+    border: 2px solid #6f42c1;
+    color: #6f42c1;
+    transition: 0.3s;
+  }
+  .btn-outline-purple:hover {
+    background-color: #6f42c1;
+    color: white;
+  }
+
+  .enrollment-item {
+    border: none;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+  }
+  .enrollment-item:last-child {
+    border-bottom: none;
+  }
+  .enrollment-item:hover {
+    background-color: #f9f6ff;
+    transform: scale(1.01);
+  }
+</style>
 {% endblock content %}

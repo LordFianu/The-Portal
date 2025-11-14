@@ -32,5 +32,8 @@ urlpatterns = [
     path('Courses/<int:course_id>/', views.Course_detail, name = "course_details"),
     path('Courses/<int:course_id>/edit', views.edit_course, name = "edit_course"),
     path('Courses/<int:course_id>/delete', views.delete_course, name = "delete_course"),
-    path('Enrollments/', views.Enrollments, name = "enrollments"),
+    path('Enrollments/', views.enrollment_list, name = "enrollments"),
+    path("Enrollments/<int:enrollment_id>/", views.enrollment_detail, name="enrollment_detail"),
+    path('add_enrollment/', views.add_enrollment, name = "add_enrollment"),
+
 ]

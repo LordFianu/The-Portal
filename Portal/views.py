@@ -1,16 +1,18 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from django.http import HttpResponse
 from .models import Student, Course, Enrollment
-from .forms import Studentform, Courseform
+from .forms import Studentform, Courseform, Enrollmentform
 
 
 # Create your views here.
 def Home(request):
   total_students = Student.objects.count()
   total_courses = Course.objects.count()
+  enrollment_count = Enrollment.objects.count()
   context = {
     "student_count": total_students,
-    "course_count": total_courses
+    "course_count": total_courses,
+    "enrollment_count": enrollment_count
             }
   return render (request, "Portal/Home.html", context)
 
@@ -127,9 +129,34 @@ def delete_course(request, course_id):
     return redirect("courses")
   return render(request, "Portal/delete_course.html", context)
 
-def Enrollments(request):
-    enrollments = Enrollment.objects.all()
-    context = {
-        "enrollment": enrollments,
+def enrollment_list(request):
+  enrollments = Enrollment.objects.select_related('student', 'course')
+  
+  context = {
+    'enrollments': enrollments
+
+  }
+  return render(request, 'Portal/enrollments.html', context)
+
+def enrollment_detail(request, enrollment_id):
+  enrollment = get_object_or_404(Enrollment, id=enrollment_id)
+
+  context = {
+      "enrollment": enrollment,
+      "student": enrollment.student,
+      "course": enrollment.course,
     }
-    return render(request, "Portal/enrollments.html", context)
+  return render(request, "Portal/enrollment_detail.html", context)
+
+def add_enrollment(request):
+  if request.method == "POST":
+    form = Enrollmentform(request.POST)
+    if form.is_valid():
+      form.save()
+      return redirect("enrollments")
+  else:
+    form = form = Enrollmentform()
+    context = {
+    "form": form
+    }
+  return render (request, "Portal/add_enrollment.html", context)

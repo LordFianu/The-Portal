@@ -1,0 +1,53 @@
+{% extends "Portal/base.html" %}
+{% block title %}Enrollment Details{% endblock title %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 800px; width: 100%; background-color: #f8f9fa;">
+
+    <h2 class="text-center mb-4 fw-bold" style="color: #6f42c1;">
+      Enrollment Details
+    </h2>
+
+    <!-- Student Info -->
+    <div class="mb-4 p-3 rounded-3" style="background-color: #f3edf9;">
+      <h4 class="fw-bold" style="color: #6f42c1;">Student Information</h4>
+      <p><strong>Name:</strong> {{ student.First_name }} {{ student.Last_name }}</p>
+      <p><strong>Email:</strong> {{ student.Email }}</p>
+      <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+    </div>
+
+    <!-- Course Info -->
+    <div class="mb-4 p-3 rounded-3" style="background-color: #eef5ff;">
+      <h4 class="fw-bold" style="color: #0d6efd;">Course Information</h4>
+      <p><strong>Course Name:</strong> {{ course.Course_name }}</p>
+      <p><strong>Course Code:</strong> {{ course.Course_code }}</p>
+      <p><strong>Instructor:</strong> {{ course.Instructor }}</p>
+      <p><strong>Credits:</strong> {{ course.credits }}</p>
+      <p><strong>Description:</strong> {{ course.Course_Description }}</p>
+    </div>
+
+    <!-- Enrollment Info -->
+    <div class="mb-4 p-3 rounded-3" style="background-color: #e8fff0;">
+      <h4 class="fw-bold" style="color: #198754;">Enrollment Information</h4>
+      <p><strong>Date Enrolled:</strong> {{ enrollment.Enrollment_date }}</p>
+      <p><strong>Grade:</strong> {{ enrollment.Grade|default:"Not Assigned" }}</p>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'enrollments' %}" class="btn btn-outline-dark rounded-pill px-4">Back</a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .btn-purple {
+    background-color: #6f42c1; 
+    color: white;
+  }
+  .btn-purple:hover {
+    background-color: #5936a2;
+  }
+</style>
+{% endblock content %}
